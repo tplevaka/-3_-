@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stored Messages</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <header>
+      <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo" class="logo" />
+      <nav>
+        <a href="/">Home</a>
+        <a href="/message">Message</a>
+        <a href="/read">Read</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Stored messages</h1>
+      {% if messages %}
+      <ul>
+        {% for timestamp, content in messages.items() %}
+        <li>
+          <strong>{{ content.username }}</strong> at {{ timestamp }}<br />
+          {{ content.message }}
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p>No messages stored yet.</p>
+      {% endif %}
+    </main>
+  </body>
+</html>
